@@ -16,7 +16,7 @@ requirements:
   host:
     - python >=3.10
     - pip
-    - setuptools >=68.0
+    - setuptools >=77
     - wheel
   run:
     - python >=3.10
@@ -36,6 +36,7 @@ test:
 about:
   home: https://github.com/EusDancerDev/filewise
   license: MIT
+  license_family: MIT
   license_file: LICENSE
   summary: File and directory utilities—bulk rename, tabular I/O, and format conversion
   description: |

@@ -1,0 +1,3 @@
+# conda-build variant. The package requirement is numpy >=2.2.3 in meta.yaml.
+numpy:
+  - "2.2"
