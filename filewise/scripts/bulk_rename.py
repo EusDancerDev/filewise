@@ -35,10 +35,17 @@ SPLIT_DELIM = None
 # Perform the task #
 #------------------#
 
-reorder_objs(PATH,
-             OBJ_TYPE,
-             EXTENSIONS2SKIP,
-             INDEX_RANGE,
-             STARTING_NUMBER,
-             ZERO_PADDING,
-             SPLIT_DELIM=SPLIT_DELIM)
+def main():
+    reorder_objs(
+        PATH,
+        OBJ_TYPE,
+        EXTENSIONS2SKIP,
+        INDEX_RANGE,
+        STARTING_NUMBER,
+        ZERO_PADDING,
+        SPLIT_DELIM=SPLIT_DELIM,
+    )
+
+
+if __name__ == "__main__":
+    main()

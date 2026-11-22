@@ -53,5 +53,10 @@ MODULE = "shutil"
 # Program progression #
 #---------------------#
 
-modify_obj_permissions(PATH, EXTENSIONS2SKIP, ATTR_ID)
-modify_obj_owner(PATH, MODULE, EXTENSIONS2SKIP, NEW_OWNER, NEW_GROUP)
+def main():
+    modify_obj_permissions(PATH, EXTENSIONS2SKIP, ATTR_ID)
+    modify_obj_owner(PATH, MODULE, EXTENSIONS2SKIP, NEW_OWNER, NEW_GROUP)
+
+
+if __name__ == "__main__":
+    main()

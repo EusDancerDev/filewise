@@ -11,12 +11,7 @@ from pathlib import Path
 # Import project modules #
 #------------------------#
 
-from filewise.file_operations.ops_handler import (
-    find_dirs_with_files,
-    find_files,
-    find_items,
-    rename_objects
-)
+from filewise.file_operations.ops_handler import rename_objects
 from filewise.file_operations.path_utils import (
     find_dirs_with_files,
     find_files,
@@ -38,7 +33,7 @@ from pygenutils.strings.text_formatters import (
     format_string,
     print_format_string
 )
-from pygenutils.time_handling.datetime_operators import (
+from pygenutils.time_handling.date_and_time_utils import (
     get_current_datetime,
     get_obj_operation_datetime
 )

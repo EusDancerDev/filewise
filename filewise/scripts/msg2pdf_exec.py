@@ -20,4 +20,9 @@ delete_eml_files = False
 # Convert every Microsoft Outlook message  #
 #------------------------------------------#
 
-msg_to_pdf(path, delete_msg_files, delete_eml_files)
+def main():
+    msg_to_pdf(path, delete_msg_files, delete_eml_files)
+
+
+if __name__ == "__main__":
+    main()

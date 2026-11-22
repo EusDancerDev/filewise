@@ -2,7 +2,8 @@
 pandas>=2.2.3
 numpy>=2.2.3
 openpyxl>=3.0.0
+odfpy>=1.4.1
 
 # Interdependent packages (aligned with pyproject.toml; NumPy/Pandas 2.2.3+ stack)
 pygenutils>=17.1.0
-paramlib>=3.5.0
+paramlib>=3.6.0

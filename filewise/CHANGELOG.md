@@ -4,6 +4,49 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [3.15.1] - 2026-11-22
+
+### Changed (3.15.1)
+
+#### **Installation** (changing; 3.15.1)
+
+- **Install docs:** document a normal `pip install` of the local checkout. The instructions no longer use an editable install.
+- **Version:** release **3.15.1** recorded in **`pyproject.toml`**, **`filewise/__init__.py`**, and **`recipe/meta.yaml`**.
+
+---
+
+## [3.15.0] - 2026-11-22
+
+### Added (3.15.0)
+
+#### **Package Dependencies** (adding; 3.15.0)
+
+- **`odfpy`:** require **`>=1.4.1`** in **`pyproject.toml`**, **`requirements.txt`**, and **`recipe/meta.yaml`**. **`ods_handler`** needs it.
+
+### Changed (3.15.0)
+
+#### **Packaging** (changing; 3.15.0)
+
+- **Discovery:** include subpackages with **`[tool.setuptools.packages.find]`** (`filewise*`) instead of **`packages = ["filewise"]`**, which shipped only **`filewise/__init__.py`**.
+- **`paramlib`:** raise the minimum to **`>=3.6.0`** in **`pyproject.toml`**, **`requirements.txt`**, and **`recipe/post-link.sh`**.
+- **`general.introspection_utils`:** re-export **`paramlib.introspection_utils`**. Existing imports keep working.
+- **Tests:** remove **`filewise/tests`** and the pytest **`testpaths`** entry. Those programs now live outside this repository.
+- **Version:** release **3.15.0** recorded in **`pyproject.toml`**, **`filewise/__init__.py`**, and **`recipe/meta.yaml`**.
+
+### Fixed (3.15.0)
+
+#### **Spreadsheet reading** (fixing; 3.15.0)
+
+- **`excel_handler` / `ods_handler`:** a string or integer **`sheet_name`** now returns a one-entry dictionary, as the docstring already described. Pandas returns a single DataFrame in that case.
+
+#### **Imports** (fixing; 3.15.0)
+
+- **`bulk_rename_auto`:** take **`find_files`** from **`path_utils`**, and **`get_current_datetime`** / **`get_obj_operation_datetime`** from **`date_and_time_utils`**.
+- **`pdf_tools`:** import **`flatten_to_string`** from **`arrays_and_lists.conversions`**, and **`append_ext`** / **`add_to_path`** from **`string_handler`**. Check for ghostscript, pdftk, and the other external tools when a converter runs, not while the module is imported.
+- **Application scripts** (`scripts/`, `bulk_rename_manual`, `cat_file_content`): run their work from **`main()`** so importing the module does not touch a personal path or wait for input.
+
+---
+
 ## [3.14.1] - 2026-04-02
 
 ### Fixed (3.14.1)

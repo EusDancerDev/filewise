@@ -18,4 +18,9 @@ delete_eml_files = False
 # Convert every email message #
 #-----------------------------#
 
-eml_to_pdf(path, delete_eml_files)
+def main():
+    eml_to_pdf(path, delete_eml_files)
+
+
+if __name__ == "__main__":
+    main()

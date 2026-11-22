@@ -9,9 +9,11 @@ from filewise.file_operations.ops_handler import remove_files
 from filewise.file_operations.path_utils import find_files
 from filewise.general.introspection_utils import get_caller_args, get_type_str
 from paramlib.global_parameters import COMMON_DELIMITER_LIST
-from pygenutils.arrays_and_lists.data_manipulation import flatten_list, flatten_to_string
+from pygenutils.arrays_and_lists.conversions import flatten_to_string
+from pygenutils.arrays_and_lists.data_manipulation import flatten_list
 from pygenutils.operative_systems.os_operations import exit_info, run_system_command
-from pygenutils.strings.string_handler import ext_adder, add_str_to_path
+from pygenutils.strings.string_handler import add_to_path as add_str_to_path
+from pygenutils.strings.string_handler import append_ext as ext_adder
 from pygenutils.strings.text_formatters import format_string, format_table_from_lists
 
 #------------------#
@@ -46,6 +48,7 @@ def tweak_pages(
     shell : bool, optional
         Whether to execute the command through the shell. Default is True.
     """
+    _check_essential_progs()
     if out_path is None:
         out_path = add_str_to_path(file, f"_{cat_str}")
         if len(out_path) > 60:
@@ -92,6 +95,7 @@ def file_tweaker(path: str | list, cat_obj: str | dict | list) -> None:
         - str and dict
         - list and list
     """
+    _check_essential_progs()
     # Apply defensive programming for nested lists
     path = flatten_list(path) if isinstance(path, list) else path
     cat_obj = flatten_list(cat_obj) if isinstance(cat_obj, list) else cat_obj
@@ -146,6 +150,7 @@ def merge_files(
     shell : bool, optional
         Whether to execute the command through the shell. Default is True.
     """
+    _check_essential_progs()
     # Apply defensive programming for nested lists
     in_path_list = flatten_list(in_path_list)
     
@@ -206,6 +211,7 @@ def file_compressor(
         - str and None
         - list and list
     """
+    _check_essential_progs()
     # Apply defensive programming for nested lists
     if isinstance(in_path, list):
         in_path = flatten_list(in_path)
@@ -268,6 +274,7 @@ def eml_to_pdf(
     del_eml : bool, optional
         Whether to delete '.eml' files after conversion. Defaults to False.
     """
+    _check_essential_progs()
     eml_files = find_files(EXTENSIONS[1], search_path, match_type="ext", top_path_only=True)
     converter_tool_path = find_files(f"*emailconverter*.{EXTENSIONS[-1]}", ALLDOC_DIRPATH, match_type="glob")
     for emlf in eml_files:
@@ -320,6 +327,7 @@ def msg_to_pdf(
     shell : bool, optional
         Whether to execute the command through the shell. Default is True.
     """
+    _check_essential_progs()
     msg_files = find_files(EXTENSIONS[2], search_path, match_type="ext", top_path_only=True)
     for msgf in msg_files:
         msg_to_pdf_template_formatted = f"{ESSENTIAL_COMMAND_LIST[3]} '{msgf}'"
@@ -389,7 +397,8 @@ def _check_essential_progs(
             check_stderr=capture_output,
             check_return_code=True
         )
-        if int(process_exit_info.get("stdout")) < 1:
+        stdout = process_exit_info.get("stdout")
+        if stdout is None or int(stdout) < 1:
             non_installed_prog_list.append(prog)
     if non_installed_prog_list:
         raise ModuleNotFoundError(format_string(ESSENTIAL_PROG_NOT_FOUND_ERROR, non_installed_prog_list))
@@ -432,5 +441,4 @@ PDFUNITE_TEMPLATE = "pdfunite {} {}"
 # Initialize #
 #------------#
 
-# Check for essential program installation #
-_check_essential_progs()
+# Essential programs are checked when a converter is called, not on import.

@@ -50,5 +50,10 @@ def cat(path: str | Path, mode: str = "r") -> None:
 # Call the function #
 #-------------------#
         
-path = input('Enter the relative or absolute path to the file to be read: ')
-cat(path)
+def main():
+    path = input('Enter the relative or absolute path to the file to be read: ')
+    cat(path)
+
+
+if __name__ == "__main__":
+    main()

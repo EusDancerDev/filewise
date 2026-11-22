@@ -99,11 +99,11 @@ git clone https://github.com/EusDancerDev/filewise.git
 cd filewise
 
 # Install with development dependencies (includes latest Git versions)
-pip install -e .[dev]
+pip install .[dev]
 
 # Alternative: Use requirements-dev.txt for explicit Git dependencies
 pip install -r requirements-dev.txt
-pip install -e .
+pip install .
 ```
 
 **Benefits of the new approach:**
@@ -134,10 +134,10 @@ git clone https://github.com/EusDancerDev/filewise.git
 cd filewise
 
 # Install with development dependencies (includes latest Git versions)
-pip install -e .[dev]
+pip install .[dev]
 ```
 
-**Note**: The `-e` flag installs the package in "editable" mode, meaning changes to the source code are immediately reflected without reinstalling. The `[dev]` flag includes the latest Git versions of interdependent packages.
+**Note**: The `[dev]` extra includes development tools and the latest Git versions of interdependent packages.
 
 #### Alternative Setup (Explicit Git Dependencies)
 
@@ -151,15 +151,15 @@ cd filewise
 # Install development dependencies from requirements-dev.txt
 pip install -r requirements-dev.txt
 
-# Install in editable mode
-pip install -e .
+# Install the local checkout
+pip install .
 ```
 
 This approach gives you the latest development versions of all interdependent packages for testing and development.
 
 ### Running tests
 
-With development dependencies installed (`pip install -e .[dev]` or `pip install -r requirements-dev.txt` plus `pip install -e .`), run the suite from the repository root:
+With development dependencies installed (`pip install .[dev]` or `pip install -r requirements-dev.txt` plus `pip install .`), run the suite from the repository root:
 
 ```bash
 pytest
@@ -172,7 +172,7 @@ Tests are under `filewise/tests/` (for example `test_pandas_utils_merge_save.py`
 If you encounter import errors after cloning:
 
 1. **For regular users**: Run `pip install filewise` (all dependencies included)
-2. **For developers**: Run `pip install -e .[dev]` to include development dependencies
+2. **For developers**: Run `pip install .[dev]` to include development dependencies
 3. **Verify Python environment**: Make sure you're using a compatible Python version (3.10+)
 
 ### Verify Installation
@@ -193,7 +193,7 @@ try:
 except ImportError as e:
     print(f"❌ Import error: {e}")
     print("💡 For regular users: pip install filewise")
-    print("💡 For developers: pip install -e .[dev]")
+    print("💡 For developers: pip install .[dev]")
 ```
 
 ### Implementation Notes
@@ -204,7 +204,7 @@ This project implements a **dual-approach dependency management** system:
 - **Development Dependencies**: Git-based dependencies for latest development versions
 - **Installation Methods**:
   - **Regular users**: Simple `pip install filewise` with all dependencies included
-  - **Developers**: `pip install -e .[dev]` for latest Git versions and development tools
+  - **Developers**: `pip install .[dev]` for latest Git versions and development tools
 - **PyPI Compatibility**: All packages can be published without Git dependency issues
 - **Development Flexibility**: Contributors get access to latest versions for testing and development
 

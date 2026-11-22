@@ -98,7 +98,8 @@ cat_out_str = f"{cat_str}; {output_path_str}"
 
 # For readability purposes, place the function here,
 # alongside with the case usage parameters 
-file_tweaker(path_str, cat_out_str)
+if __name__ == "__main__":
+    file_tweaker(path_str, cat_out_str)
 
 #%%
 # 2nd case usage #
@@ -125,7 +126,8 @@ cat_out_dict = {out_path : cat_str
 
 # For readability purposes, place the function here,
 # alongside with the case usage parameters 
-file_tweaker(path_str, cat_out_dict)
+if __name__ == "__main__":
+    file_tweaker(path_str, cat_out_dict)
 
 #%%
 
@@ -175,4 +177,5 @@ cat_out_dict_list = [
 
 # For readability purposes, place the function here,
 # alongside with the case usage parameters 
-file_tweaker(path_list, cat_out_dict_list)
+if __name__ == "__main__":
+    file_tweaker(path_list, cat_out_dict_list)

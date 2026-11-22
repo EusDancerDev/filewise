@@ -618,6 +618,25 @@ def _get_unique_sheet_key(sheet_name: str, file_name: str, existing_keys: set[st
         counter += 1
 
 
+def _as_sheet_dict(loaded, file_path, sheet_name, engine):
+    """Map a read_excel result to sheet name -> DataFrame.
+
+    A string or integer sheet_name makes pandas return one DataFrame.
+    None and a list already return a dict.
+    """
+    if not isinstance(loaded, pd.DataFrame):
+        return loaded
+
+    if isinstance(sheet_name, int):
+        with pd.ExcelFile(file_path, engine=engine) as workbook:
+            key = workbook.sheet_names[sheet_name]
+    elif isinstance(sheet_name, str):
+        key = sheet_name
+    else:
+        key = "0" if sheet_name is None else str(sheet_name)
+    return {key: loaded}
+
+
 def excel_handler(file_path, 
                   sheet_name=None,
                   header=None,
@@ -674,11 +693,14 @@ def excel_handler(file_path,
                         f"Choose one from {EXCEL_HANDLING_RETURN_OPTIONS}.")
 
     else:
-        sheetname_and_data_dict = pd.read_excel(file_path,
-                                                sheet_name=sheet_name,
-                                                header=header,
-                                                engine=engine,
-                                                decimal=decimal)
+        loaded_sheets = pd.read_excel(file_path,
+                                      sheet_name=sheet_name,
+                                      header=header,
+                                      engine=engine,
+                                      decimal=decimal)
+        sheetname_and_data_dict = _as_sheet_dict(
+            loaded_sheets, file_path, sheet_name, engine
+        )
     
         if return_type == 'dict':
             polished_sheetname_and_val_dict = {}

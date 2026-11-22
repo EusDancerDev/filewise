@@ -1,5 +1,5 @@
 {% set name = "filewise" %}
-{% set version = "3.14.1" %}
+{% set version = "3.15.1" %}
 
 package:
   name: {{ name|lower }}
@@ -24,6 +24,7 @@ requirements:
     - numpy >=2.2.3
     - pandas >=2.2.3
     - openpyxl >=3.0.0
+    - odfpy >=1.4.1
     # pygenutils, paramlib: PyPI pins via post-link.sh
 
 test:

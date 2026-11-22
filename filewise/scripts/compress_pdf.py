@@ -30,10 +30,6 @@ from filewise.format_converters.pdf_tools import file_compressor
 IN_PATH_STR = "/home/jonander/Documents/apunteak.pdf"
 OUT_PATH_STR = "/home/jonander/Documents/tweaked.pdf"
 
-# For readability purposes, place the function here,
-# alongside with the case usage parameters 
-file_compressor(IN_PATH_STR, OUT_PATH_STR)
-
 #%%
 # 2nd case usage #
 #----------------#
@@ -52,6 +48,10 @@ OUT_PATH_LIST = [
     "/home/jonander/Documents/compressed_sample4.pdf"
 ]
 
-# For readability purposes, place the function here,
-# alongside with the case usage parameters 
-file_compressor(IN_PATH_LIST, OUT_PATH_LIST)
+def main():
+    file_compressor(IN_PATH_STR, OUT_PATH_STR)
+    file_compressor(IN_PATH_LIST, OUT_PATH_LIST)
+
+
+if __name__ == "__main__":
+    main()

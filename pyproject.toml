@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "filewise"
-version = "3.14.1"
+version = "3.15.1"
 license = {file = "LICENSE"}
 description = "A Python package for efficient file and directory management, featuring tools for bulk renaming, data handling, and format conversion"
 keywords = ["file management", "directory operations", "bulk renaming", "data handling", "format conversion"]
@@ -28,8 +28,9 @@ dependencies = [
     "pandas>=2.2.3",
     "numpy>=2.2.3",
     "openpyxl>=3.0.0",
+    "odfpy>=1.4.1",
     "pygenutils>=17.1.0",
-    "paramlib>=3.5.0",
+    "paramlib>=3.6.0",
 ]
 
 [project.optional-dependencies]
@@ -46,16 +47,13 @@ Documentation = "https://github.com/EusDancerDev/filewise#readme"
 Repository = "https://github.com/EusDancerDev/filewise.git"
 "Bug Reports" = "https://github.com/EusDancerDev/filewise/issues"
 
-[tool.setuptools]
-packages = ["filewise"]
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["filewise*"]
+exclude = ["tests*", "tests.*", "*.tests", "*.tests.*"]
 
 [tool.setuptools.package-data]
 filewise = ["*.yaml", "*.json"]
-
-[tool.pytest.ini_options]
-testpaths = ["filewise/tests"]
-python_files = ["test_*.py"]
-addopts = "-ra -q"
 
 [tool.black]
 line-length = 88
