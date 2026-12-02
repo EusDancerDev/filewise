@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "filewise"
-version = "3.15.1"
+version = "3.15.2"
 license = "MIT"
 license-files = ["LICENSE"]
 description = "A Python package for efficient file and directory management, featuring tools for bulk renaming, data handling, and format conversion"

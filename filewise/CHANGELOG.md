@@ -4,6 +4,26 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [3.15.2] - 2026-12-02
+
+### Fixed (3.15.2)
+
+#### **Bulk rename** (fixing; 3.15.2)
+
+- **`reorder_objs`:** an empty search is not a conflict, so a dry run with no clash reaches the confirmation prompt. The rename runs only when the answer is `y`.
+- **Dry-run reports** use the two-field template. Report files are closed by a context manager.
+
+### Changed (3.15.2)
+
+#### **Installation** (changing; 3.15.2)
+
+- **Why `pip install -e` was urged:** a neighbouring clone is not importable merely because it sits beside the others and contains `__init__.py`. A normal copy into `site-packages` was, at that time, also failing to resolve modules (the note named `filewise.general`). Editable mode linked the live trees, so later edits were what the other packages imported.
+- **What the renewed layout does not fix:** moving introspection into **paramlib** and breaking the **pygenutils**–**filewise** cycle makes a normal `pip install` of the checkout import successfully. An uninstalled sibling is still invisible to Python, and a non-editable install still freezes the source until the next install. Editable mode was the live link. It was never a substitute for a sound layout, and the sound layout does not by itself keep later edits visible.
+- **`recipe/post-link.sh`:** the script is executable.
+- **Version:** release **3.15.2** recorded in **`pyproject.toml`**, **`filewise/__init__.py`**, and **`recipe/meta.yaml`**.
+
+---
+
 ## [3.15.1] - 2026-11-22
 
 ### Changed (3.15.1)

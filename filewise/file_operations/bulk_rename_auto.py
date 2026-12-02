@@ -235,6 +235,43 @@ def return_report_file_fixed_path(file_path_noname: str,
     return report_file_path
 
 
+def _conflicting_rows(obj_type, originals, new_names, path):
+    """
+    Return rows whose proposed name is already present.
+
+    Each row is ``(original, new_name, found)``. An empty search is not a
+    conflict: the old list comprehension stored one list per candidate, so
+    a non-empty candidate list always looked like a conflict.
+    """
+    if obj_type == BASIC_OBJECT_TYPES[0]:
+        finder = find_files
+    elif obj_type == BASIC_OBJECT_TYPES[1]:
+        finder = find_dirs_with_files
+    else:
+        return []
+
+    rows = []
+    for original, new_name in zip(originals, new_names):
+        found = finder(
+            f"*{Path(new_name).stem}*",
+            path,
+            match_type="glob",
+            top_only=True,
+        )
+        if found:
+            rows.append((original, new_name, found))
+    return rows
+
+
+def _ask_to_rename(originals, new_names):
+    """Rename only when the answer is ``y``. ``n`` leaves the names unchanged."""
+    answer = input("Would you like to perform the changes? [y/n] ")
+    while answer not in ("y", "n"):
+        answer = input("Please write 'y' for 'yes' or 'n' for 'no' ")
+    if answer == "y":
+        loop_direct_renamer(originals, new_names)
+
+
 def reorder_objs(path: str,
                  obj_type: str,
                  extensions2skip: str = "",
@@ -331,106 +368,70 @@ def reorder_objs(path: str,
                                         
         # Check for equally named, conflicting objects #
         #----------------------------------------------#
-        
-        if obj_type == BASIC_OBJECT_TYPES[0]:
-            conflicting_objs = [find_files(f"*{Path(nff_dR2).stem}*",
-                                           path,
-                                           match_type="glob",
-                                           top_only=True)
-                                for nff_dR2 in num_formatted_objs_dry_run_2]
-            
-        elif obj_type == BASIC_OBJECT_TYPES[1]:
-            conflicting_objs = [find_dirs_with_files(f"*{Path(nff_dR2).stem}*",
-                                                                     path,
-                                                                     match_type="glob",
-                                                                     top_only=True)
-                                for nff_dR2 in num_formatted_objs_dry_run_2]
-        
-        lcos = len(conflicting_objs)
-        
-        if lcos > 0:
-            
-            # Set maximum length of the conflicting objects to write on file, if not 'inf'
-            wantlimit = shorten_conflicting_obj_list()
-            if wantlimit:
-                conflicting_objs = conflicting_objs[:LCOS_UPPER_LIMIT]            
-            
-            report_file_name = REPORT_FILENAME_DICT.get(obj_type)     
+
+        conflicting_rows = _conflicting_rows(
+            obj_type, obj_list_uneven, num_formatted_objs_dry_run_2, path
+        )
+
+        if conflicting_rows:
+
+            if shorten_conflicting_obj_list():
+                conflicting_rows = conflicting_rows[:LCOS_UPPER_LIMIT]
+
+            report_file_name = REPORT_FILENAME_DICT.get(obj_type)
             report_file_path = return_report_file_fixed_path(path,
                                                              report_file_name,
                                                              FIXED_EXT)
-            
-            report_file_obj = open(report_file_path, "w")                    
-         
-            timestamp_str_objname_uneven\
-            = get_obj_operation_datetime(obj_list_uneven,
-                                         "modification", 
-                                         TIME_FORMAT_STR)
-            
-            timestamp_str_nff_dR2\
-            = get_current_datetime(time_fmt_string=CTIME_FORMAT_STR)
-            
-            timestamp_str_confl_obj\
-            = get_obj_operation_datetime(conflicting_objs,
-                                         "modification", 
-                                         TIME_FORMAT_STR)
-            
-            for objname_uneven, nff_dR2, confl_obj in zip(obj_list_uneven,
-                                                          num_formatted_objs_dry_run_2,
-                                                          conflicting_objs):
-            
-                format_args_conflict_info = (objname_uneven, 
-                                             timestamp_str_objname_uneven,
-                                             nff_dR2,
-                                             timestamp_str_nff_dR2,
-                                             confl_obj, 
-                                             timestamp_str_confl_obj)
-                report_file_obj.write(format_string(CONF_OBJ_INFO_TEMPLATE, format_args_conflict_info))
-                         
-            report_file_obj.close()
-                
+
+            timestamp_str_objname_uneven = get_obj_operation_datetime(
+                [row[0] for row in conflicting_rows],
+                "modification",
+                TIME_FORMAT_STR,
+            )
+            timestamp_str_nff_dR2 = get_current_datetime(time_fmt_string=CTIME_FORMAT_STR)
+            timestamp_str_confl_obj = get_obj_operation_datetime(
+                [row[2] for row in conflicting_rows],
+                "modification",
+                TIME_FORMAT_STR,
+            )
+
+            with open(report_file_path, "w") as report_file_obj:
+                for objname_uneven, nff_dR2, confl_obj in conflicting_rows:
+                    format_args_conflict_info = (
+                        objname_uneven,
+                        timestamp_str_objname_uneven,
+                        nff_dR2,
+                        timestamp_str_nff_dR2,
+                        confl_obj,
+                        timestamp_str_confl_obj,
+                    )
+                    report_file_obj.write(
+                        format_string(CONF_OBJ_INFO_TEMPLATE, format_args_conflict_info)
+                    )
+
             if obj_type == BASIC_OBJECT_TYPES[0]:
-                format_args_conflict_warning_files = ("files", report_file_name)
-                print_format_string(CONFLICTING_OBJECTS_WARNING, format_args_conflict_warning_files)
-                
+                print_format_string(CONFLICTING_OBJECTS_WARNING, ("files", report_file_name))
             elif obj_type == BASIC_OBJECT_TYPES[1]:
-                format_args_conflict_warning_dirs = ("directories", report_file_name)
-                print_format_string(CONFLICTING_OBJECTS_WARNING, format_args_conflict_warning_dirs) 
- 
+                print_format_string(CONFLICTING_OBJECTS_WARNING, ("directories", report_file_name))
+
         else:
-            
-            report_file_name = "dry-run_renaming_report"    
+
+            report_file_name = "dry-run_renaming_report"
             report_file_path = return_report_file_fixed_path(path,
                                                              report_file_name,
                                                              FIXED_EXT)
-            report_file_obj = open(report_file_path, "w")                    
-            
-            for objname_uneven, nff_dR2 in zip(obj_list_uneven, num_formatted_objs_dry_run_2):
-                format_args_dry_run_info = (objname_uneven,
-                                            timestamp_str_objname_uneven,
-                                            nff_dR2,
-                                            timestamp_str_nff_dR2)
-                report_file_obj.write(format_string(CONF_OBJ_INFO_TEMPLATE, format_args_dry_run_info))
-                         
-            report_file_obj.close()
-                
+            with open(report_file_path, "w") as report_file_obj:
+                for objname_uneven, nff_dR2 in zip(obj_list_uneven, num_formatted_objs_dry_run_2):
+                    report_file_obj.write(
+                        format_string(DRY_RUN_INFO_TEMPLATE, (objname_uneven, nff_dR2))
+                    )
+
             if obj_type == BASIC_OBJECT_TYPES[0]:
-                format_args_no_conflict_files = ("files", report_file_name)
-                print_format_string(NO_CONFLICTING_OBJECT_MESSAGE, format_args_no_conflict_files)
-                
+                print_format_string(NO_CONFLICTING_OBJECT_MESSAGE, ("files", report_file_name))
             elif obj_type == BASIC_OBJECT_TYPES[1]:
-                format_args_no_conflict_dirs = ("directories", report_file_name)
-                print_format_string(NO_CONFLICTING_OBJECT_MESSAGE, format_args_no_conflict_dirs)
-                
-            ansPerformChanges\
-            = input("Would you like to perform the changes? [y/n] ")
- 
-            while (ansPerformChanges != "y" and ansPerformChanges != "n"):   
-                ansPerformChanges\
-                = input("Please write 'y' for 'yes' or 'n' for 'no' ")
-                
-            else:
-                loop_direct_renamer(obj_list_uneven, num_formatted_objs_dry_run_2)
+                print_format_string(NO_CONFLICTING_OBJECT_MESSAGE, ("directories", report_file_name))
+
+            _ask_to_rename(obj_list_uneven, num_formatted_objs_dry_run_2)
              
     else:
         
@@ -450,94 +451,68 @@ def reorder_objs(path: str,
               
         # Check for equally named, conflicting objects #
         #----------------------------------------------#
-        
-        if obj_type == BASIC_OBJECT_TYPES[0]:
-            conflicting_objs = [find_files(f"*{Path(nff_dR).stem}*",
-                                           path,
-                                           match_type="glob",
-                                           top_only=True)
-                                for nff_dR in num_formatted_objs_dry_run]
-        
-        elif obj_type == BASIC_OBJECT_TYPES[1]:
-            conflicting_objs = [find_dirs_with_files(f"*{Path(nff_dR).stem}*",
-                                                     path,
-                                                     match_type="glob",
-                                                     top_only=True)
-                                for nff_dR in num_formatted_objs_dry_run]
-            
-        lcos = len(conflicting_objs)
-        
-        if lcos > 0:
-            
-            # Set maximum length of the conflicting objects to write on file, if not 'inf'
-            wantlimit = shorten_conflicting_obj_list()
-            if wantlimit:
-                conflicting_objs = conflicting_objs[:LCOS_UPPER_LIMIT]   
-                
+
+        conflicting_rows = _conflicting_rows(
+            obj_type, obj_list_uneven_slice, num_formatted_objs_dry_run, path
+        )
+
+        if conflicting_rows:
+
+            if shorten_conflicting_obj_list():
+                conflicting_rows = conflicting_rows[:LCOS_UPPER_LIMIT]
+
             report_file_name = REPORT_FILENAME_DICT.get(obj_type)
             report_file_path = return_report_file_fixed_path(path,
                                                              report_file_name,
                                                              FIXED_EXT)
-            
-            report_file_obj = open(report_file_path, "w")                    
-              
-            timestamp_str_objname_unevens\
-            = get_obj_operation_datetime(obj_list_uneven_slice,
-                                         "modification", 
-                                         TIME_FORMAT_STR)
-            
-            timestamp_str_nff_dR\
-            = get_current_datetime(time_fmt_string=CTIME_FORMAT_STR)
-            
-            timestamp_str_confl_obj\
-            = get_obj_operation_datetime(conflicting_objs,
-                                         "modification", 
-                                         TIME_FORMAT_STR)
-            
-            for objname_unevens, nff_dR, confl_obj in zip(obj_list_uneven_slice,
-                                                          num_formatted_objs_dry_run,
-                                                          conflicting_objs):
-            
-                format_args_conflict_info_slice = (objname_unevens, 
-                                                   timestamp_str_objname_unevens,
-                                                   nff_dR,
-                                                   timestamp_str_nff_dR,
-                                                   confl_obj,
-                                                   timestamp_str_confl_obj)
-                report_file_obj.write(format_string(CONF_OBJ_INFO_TEMPLATE, format_args_conflict_info_slice))
-                         
-            report_file_obj.close()
-                
+
+            timestamp_str_objname_unevens = get_obj_operation_datetime(
+                [row[0] for row in conflicting_rows],
+                "modification",
+                TIME_FORMAT_STR,
+            )
+            timestamp_str_nff_dR = get_current_datetime(time_fmt_string=CTIME_FORMAT_STR)
+            timestamp_str_confl_obj = get_obj_operation_datetime(
+                [row[2] for row in conflicting_rows],
+                "modification",
+                TIME_FORMAT_STR,
+            )
+
+            with open(report_file_path, "w") as report_file_obj:
+                for objname_unevens, nff_dR, confl_obj in conflicting_rows:
+                    format_args_conflict_info_slice = (
+                        objname_unevens,
+                        timestamp_str_objname_unevens,
+                        nff_dR,
+                        timestamp_str_nff_dR,
+                        confl_obj,
+                        timestamp_str_confl_obj,
+                    )
+                    report_file_obj.write(
+                        format_string(CONF_OBJ_INFO_TEMPLATE, format_args_conflict_info_slice)
+                    )
+
             print(f"\n\nSome renamed objs conflict! Information is stored "
                   f"at file '{report_file_name}'.")
-                
+
         else:
-            
-            report_file_name = "dry-run_renaming_report"    
+
+            report_file_name = "dry-run_renaming_report"
             report_file_path = return_report_file_fixed_path(path,
                                                              report_file_name,
                                                              FIXED_EXT)
-            report_file_obj = open(report_file_path, "w")                    
-            
-            for objname_unevens, nff_dr in zip(obj_list_uneven_slice, 
-                                               num_formatted_objs_dry_run):
-                format_args_dry_run_info_slice = (objname_unevens, nff_dR)
-                report_file_obj.write(format_string(DRY_RUN_INFO_TEMPLATE, format_args_dry_run_info_slice))
-                         
-            report_file_obj.close()
-                
+            with open(report_file_path, "w") as report_file_obj:
+                for objname_unevens, nff_dr in zip(obj_list_uneven_slice,
+                                                   num_formatted_objs_dry_run):
+                    report_file_obj.write(
+                        format_string(DRY_RUN_INFO_TEMPLATE, (objname_unevens, nff_dr))
+                    )
+
             print("No conflicting objs found. "
                   "Please check the dry-run renaming information "
                   f"at file '{report_file_name}'.")
-       
-            ansPerformChanges\
-            = input("Would you like to perform the changes? [y/n] ")
- 
-            while (ansPerformChanges != "y" and ansPerformChanges != "n"):
-                ansPerformChanges\
-                = input("Please write 'y' for 'yes' or 'n' for 'no' ")
-            else:
-                loop_direct_renamer(obj_list_uneven_slice, num_formatted_objs_dry_run)
+
+            _ask_to_rename(obj_list_uneven_slice, num_formatted_objs_dry_run)
                            
 
 #--------------------------#
