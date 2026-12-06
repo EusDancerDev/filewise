@@ -22,6 +22,11 @@ All notable changes to this project will be documented in this file.
 - **`recipe/post-link.sh`:** the script is executable.
 - **Version:** release **3.15.2** recorded in **`pyproject.toml`**, **`filewise/__init__.py`**, and **`recipe/meta.yaml`**.
 
+#### **Conda build 1** (changing; 3.15.2)
+
+- **`recipe/meta.yaml`:** build number **1**. **`pygenutils`** and **`paramlib`** are conda run dependencies. **`pip`** is no longer a run dependency.
+- **`recipe/post-link.sh`:** removed.
+
 ---
 
 ## [3.15.1] - 2026-11-22

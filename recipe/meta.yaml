@@ -10,6 +10,7 @@ source:
 
 build:
   noarch: python
+  number: 1
   script: "{{ PYTHON }} -m pip install . --no-deps --ignore-installed -vv"
 
 requirements:
@@ -20,12 +21,12 @@ requirements:
     - wheel
   run:
     - python >=3.10
-    - pip
     - numpy >=2.2.3
     - pandas >=2.2.3
     - openpyxl >=3.0.0
     - odfpy >=1.4.1
-    # pygenutils, paramlib: PyPI pins via post-link.sh
+    - pygenutils >=17.1.0
+    - paramlib >=3.6.0
 
 test:
   imports:
