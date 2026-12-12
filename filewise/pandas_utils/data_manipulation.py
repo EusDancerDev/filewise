@@ -487,11 +487,11 @@ def create_pivot_table(df: pd.DataFrame,
     
     for val in values_to_check:
         if val not in df.columns:
-            raise ValueError(f"Column '{val}' not found in DataFrame.")
+            raise ValueError(f"Column {val!r} not found in DataFrame.")
     
     for idx in index_to_check:
         if idx not in df.columns:
-            raise ValueError(f"Column '{idx}' not found in DataFrame.")
+            raise ValueError(f"Column {idx!r} not found in DataFrame.")
     
     pivot_table = pd.pivot_table(df, 
                                  values=df_values, 

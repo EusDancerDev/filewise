@@ -1,5 +1,5 @@
 {% set name = "filewise" %}
-{% set version = "3.15.2" %}
+{% set version = "3.15.3" %}
 
 package:
   name: {{ name|lower }}
@@ -10,7 +10,7 @@ source:
 
 build:
   noarch: python
-  number: 1
+  number: 0
   script: "{{ PYTHON }} -m pip install . --no-deps --ignore-installed -vv"
 
 requirements:

@@ -4,6 +4,27 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [3.15.3] - 2026-12-12
+
+### Changed (3.15.3)
+
+#### **Messages** (changing; 3.15.3)
+
+- Exception and print text that wrapped one interpolated value in quotes now uses `{value!r}`. A plain string prints the same text, and quotes inside the value are escaped. A non-string is shown with `repr`.
+- **`loop_renamer` and `reorder_objs`:** object type, zero padding, starting number, and the dry-run report path.
+- **`bulk_rename_manual`:** unsupported object type.
+- **`ops_handler` and `path_utils`:** invalid `match_type`.
+- **`permission_manager`:** attribute id, owner, group, path, and module checks, and the success prints.
+- **`json_obj_handler`:** missing files, write failures, and the existing-file warning.
+- **`pandas_utils`:** a missing column, and the clash between `keep_data_in_sections` and `out_single_DataFrame`.
+- PDF command templates in **`pdf_tools`** are unchanged. Those quotes are shell syntax.
+
+#### **Release** (changing; 3.15.3)
+
+- **Version:** release **3.15.3** recorded in **`pyproject.toml`**, **`filewise/__init__.py`**, and **`recipe/meta.yaml`**. The conda build number is **0**.
+
+---
+
 ## [3.15.2] - 2026-12-02
 
 ### Fixed (3.15.2)

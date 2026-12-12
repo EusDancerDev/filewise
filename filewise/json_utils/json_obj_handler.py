@@ -94,8 +94,8 @@ def serialise_to_json(data: dict | list | Any,
             # Handle existing files with user confirmation
             if os.path.exists(out_file_path):
                 overwrite_stdin = input(
-                    f"Warning: file '{out_file_no_rel_path}' "
-                    f"at directory '{out_file_parent}' already exists.\n"
+                    f"Warning: file {out_file_no_rel_path!r} "
+                    f"at directory {out_file_parent!r} already exists.\n"
                     "Overwrite it? (y/n) "
                 )
                 while overwrite_stdin not in ["y", "n"]:
@@ -111,7 +111,7 @@ def serialise_to_json(data: dict | list | Any,
             return out_file_path
 
         except IOError as e:
-            raise IOError(f"Could not write to file '{out_file_path}': {e}")
+            raise IOError(f"Could not write to file {out_file_path!r}: {e}")
 
     else:
         # Return JSON formatted string if out_file_path is not provided
@@ -147,9 +147,9 @@ def deserialise_json(in_data: str) -> dict | list:
                 content = json.load(file)
             return content
         except FileNotFoundError:
-            raise FileNotFoundError(f"File not found: '{in_data}'")
+            raise FileNotFoundError(f"File not found: {in_data!r}")
         except json.JSONDecodeError as e:
-            raise ValueError(f"Could not decode content from file '{in_data}'.") from e
+            raise ValueError(f"Could not decode content from file {in_data!r}.") from e
     else:
         # Attempt to read the input as a JSON-formatted string
         try:
@@ -263,10 +263,10 @@ def serialise_df_to_json(df,
         return result
     
     except FileNotFoundError:
-        raise FileNotFoundError(f"File path not found or invalid: '{out_path}'")
+        raise FileNotFoundError(f"File path not found or invalid: {out_path!r}")
     
     except IOError as e:
-        raise IOError(f"Cannot write to file '{out_path}': {e}") from e
+        raise IOError(f"Cannot write to file {out_path!r}: {e}") from e
     
     except ValueError as e:
         raise ValueError(f"An error occurred while converting DataFrame to JSON: {str(e)}") from e    
@@ -414,7 +414,7 @@ def deserialise_json_to_df(json_obj_list,
                                        encoding_errors=encoding_errors)
 
             except FileNotFoundError:
-                raise FileNotFoundError(f"File not found: '{json_obj}'")                    
+                raise FileNotFoundError(f"File not found: {json_obj!r}")                    
             except ValueError:
                 raise ValueError(f"Invalid JSON file content: {json_obj}")
 

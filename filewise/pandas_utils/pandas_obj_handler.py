@@ -1258,8 +1258,8 @@ def merge_csv_files(input_file_list: str | list,
     osd_arg_pos = find_substring_index(param_keys, "out_single_DataFrame")
     
     if out_single_DataFrame and keep_data_in_sections:
-        raise ValueError(f"Arguments '{param_keys[kdis_arg_pos]}' and "
-                         f"'{param_keys[osd_arg_pos]}' cannot be True at the same time. "
+        raise ValueError(f"Arguments {param_keys[kdis_arg_pos]!r} and "
+                         f"{param_keys[osd_arg_pos]!r} cannot be True at the same time. "
                          "Set one of them True and False the other one.")
     
     # Correct number of input files #

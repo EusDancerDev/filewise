@@ -86,7 +86,7 @@ def get_obj_list(main_posix_path: Path,
             obj_list = [obj.name for obj in obj_list]
         return obj_list
     except KeyError:
-        raise ValueError(f"Unsupported object type '{obj_type}'. "
+        raise ValueError(f"Unsupported object type {obj_type!r}. "
                          f"Choose one from {OBJ_TYPE_LIST}.")
     except Exception as e:
         raise RuntimeError(f"An error occurred while listing {obj_type}s: "

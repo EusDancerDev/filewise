@@ -126,7 +126,7 @@ def loop_renamer(obj_list: list,
     
     if obj_type not in BASIC_OBJECT_TYPES:
         raise ValueError("Unsupported object type "
-                         f"(argument '{param_keys[obj_type_arg_pos]}'). "
+                         f"(argument {param_keys[obj_type_arg_pos]!r}). "
                          f"Choose one from {BASIC_OBJECT_TYPES}.")
             
     if not isinstance(zero_padding, int) or zero_padding < 1:
@@ -293,7 +293,7 @@ def reorder_objs(path: str,
         or (zero_padding != "default"
             and isinstance(zero_padding, int) 
             and zero_padding < 1)):
-        raise TypeError(f"Argument '{param_keys[zp_arg_pos]}' "
+        raise TypeError(f"Argument {param_keys[zp_arg_pos]!r} "
                         f"(number {zp_arg_pos}) must either be an integer "
                         "equal or greater than 1.\n"
                         "Set to `None` if no zero padding is desired.")
@@ -438,10 +438,10 @@ def reorder_objs(path: str,
         obj_list_uneven_slice = select_elements(obj_list_uneven, index_range)   
         
         if starting_number == "default":
-            raise ValueError(f"'{param_keys[start_num_arg_pos]}' argument "
+            raise ValueError(f"{param_keys[start_num_arg_pos]!r} argument "
                              f"(number {start_num_arg_pos}) "
-                             f"cannot be '{defaults[start_num_arg_pos]}' "
-                             f"if '{ir_arg_pos}' argument is not None")
+                             f"cannot be {defaults[start_num_arg_pos]!r} "
+                             f"if {ir_arg_pos!r} argument is not None")
                
         num_formatted_objs_dry_run = loop_renamer(obj_list_uneven_slice, 
                                                   starting_number=starting_number, 
@@ -493,7 +493,7 @@ def reorder_objs(path: str,
                     )
 
             print(f"\n\nSome renamed objs conflict! Information is stored "
-                  f"at file '{report_file_name}'.")
+                  f"at file {report_file_name!r}.")
 
         else:
 
@@ -510,7 +510,7 @@ def reorder_objs(path: str,
 
             print("No conflicting objs found. "
                   "Please check the dry-run renaming information "
-                  f"at file '{report_file_name}'.")
+                  f"at file {report_file_name!r}.")
 
             _ask_to_rename(obj_list_uneven_slice, num_formatted_objs_dry_run)
                            

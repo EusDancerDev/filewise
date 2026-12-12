@@ -259,7 +259,7 @@ def find_files(patterns: str | list,
 
     modify_pattern_func = MATCH_PATTERN_MODIFIER.get(match_type)
     if not modify_pattern_func:
-        raise ValueError(f"Invalid match_type '{match_type}'. Choose one from {MTD_KEYS}")
+        raise ValueError(f"Invalid match_type {match_type!r}. Choose one from {MTD_KEYS}")
     
     patterns = modify_pattern_func(patterns)
 
@@ -273,7 +273,7 @@ def find_files(patterns: str | list,
 
     match_func = MATCH_TYPE_DICT.get(match_type)
     if not match_func:
-        raise ValueError(f"Invalid match_type '{match_type}'. Choose one from {MTD_KEYS}")
+        raise ValueError(f"Invalid match_type {match_type!r}. Choose one from {MTD_KEYS}")
 
     return _unique_sorted([file for file in files if match_func(file, patterns, case_sensitive)])
 
@@ -338,7 +338,7 @@ def find_dirs_with_files(patterns: str | list,
 
     modify_pattern_func = MATCH_PATTERN_MODIFIER.get(match_type)
     if not modify_pattern_func:
-        raise ValueError(f"Invalid match_type '{match_type}'. Choose one from {MTD_KEYS}")
+        raise ValueError(f"Invalid match_type {match_type!r}. Choose one from {MTD_KEYS}")
     
     patterns = modify_pattern_func(patterns)
 
@@ -352,7 +352,7 @@ def find_dirs_with_files(patterns: str | list,
 
     match_func = MATCH_TYPE_DICT.get(match_type)
     if not match_func:
-        raise ValueError(f"Invalid match_type '{match_type}'. Choose one from {MTD_KEYS}")
+        raise ValueError(f"Invalid match_type {match_type!r}. Choose one from {MTD_KEYS}")
 
     dirs = [os.path.dirname(file) for file in files if match_func(file, patterns, case_sensitive)]
     return _unique_sorted(dirs)

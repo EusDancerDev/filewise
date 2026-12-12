@@ -66,9 +66,9 @@ def modify_obj_permissions(path: str,
     if not isinstance(attr_id, int):
         param_keys = get_caller_args()
         attr_id_arg_pos = param_keys.index("attr_id")
-        raise TypeError(f"'{param_keys[attr_id_arg_pos]}' "
+        raise TypeError(f"{param_keys[attr_id_arg_pos]!r} "
                         f"(position {attr_id_arg_pos}) must be an integer, "
-                        f"got '{type(attr_id)}' instead.")
+                        f"got {type(attr_id)!r} instead.")
     
     # Handle nested lists with defensive programming for extensions2skip
     if isinstance(extensions2skip, str):
@@ -87,13 +87,13 @@ def modify_obj_permissions(path: str,
     elif os.path.isdir(path):
         obj_path_list = find_items(path, task="directories")
     else:
-        raise ValueError(f"The specified path is neither a file nor a directory: '{path}'")
+        raise ValueError(f"The specified path is neither a file nor a directory: {path!r}")
     
     # Apply permissions
     for obj_path in obj_path_list:
         try:
             os.chmod(obj_path, attr_id)
-            print(f"Successfully modified permissions for '{obj_path}'")
+            print(f"Successfully modified permissions for {obj_path!r}")
         except PermissionError as perr:
             raise RuntimeError(f"Could not modify permissions for {obj_path}: {perr}")
 
@@ -166,20 +166,20 @@ def modify_obj_owner(path: str,
     # New owner #
     if not (isinstance(new_owner, (int, str)) or new_owner == -1):
         new_owner_arg_pos = find_substring_index(param_keys, "new_owner")
-        raise TypeError(f"'{param_keys[new_owner_arg_pos]}' "
+        raise TypeError(f"{param_keys[new_owner_arg_pos]!r} "
                         f"(position {new_owner_arg_pos}) must be an integer or string, "
-                        f"got '{type(new_owner)}' instead.")
+                        f"got {type(new_owner)!r} instead.")
         
     # New group
     if not (isinstance(new_group, (int, str)) or new_group == -1):
         new_grp_arg_pos = find_substring_index(param_keys, "new_group")
         raise TypeError(f"{param_keys[new_grp_arg_pos]} "
                         f"(position {new_grp_arg_pos}) must be an integer or string, "
-                        f"got '{type(new_group)}' instead.")
+                        f"got {type(new_group)!r} instead.")
     
     # Module selection
     if module not in MODULES:
-        raise ValueError(f"Unsupported module '{module}'. Choose one from {MODULES}")
+        raise ValueError(f"Unsupported module {module!r}. Choose one from {MODULES}")
 
     # Handle nested lists with defensive programming for extensions2skip
     if isinstance(extensions2skip, str):
@@ -202,7 +202,7 @@ def modify_obj_owner(path: str,
     elif os.path.isdir(path):
         obj_path_list = find_items(path, task="directories")
     else:
-        raise ValueError(f"The specified path is neither a file nor a directory: '{path}'")
+        raise ValueError(f"The specified path is neither a file nor a directory: {path!r}")
     
     # Apply ownership changes
     for obj_path in obj_path_list:
@@ -215,14 +215,14 @@ def modify_obj_owner(path: str,
             
             try:
                 os.chown(obj_path, uid, gid)
-                print(f"Successfully modified owner/group for '{obj_path}'.")
+                print(f"Successfully modified owner/group for {obj_path!r}.")
             except PermissionError as perr:
                 raise RuntimeError(f"Could not perform ownership changes: {perr}")
             
         elif module == "shutil":
             try:
                 shutil.chown(obj_path, user=new_owner, group=new_group)
-                print(f"Successfully modified owner/group for '{obj_path}'.")
+                print(f"Successfully modified owner/group for {obj_path!r}.")
             except PermissionError as perr:
                 raise RuntimeError(f"Could not perform ownership changes: {perr}")
 
