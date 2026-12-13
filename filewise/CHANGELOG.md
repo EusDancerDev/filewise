@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [3.15.4] - 2026-12-13
+
+### Changed (3.15.4)
+
+#### **Imports** (changing; 3.15.4)
+
+- **`pandas_utils/data_manipulation.py`:** the standard-library import (`typing`) now comes before the third-party import (`pandas`), with a blank line between the groups, matching PEP 8. Project imports are unchanged.
+
+#### **Release** (changing; 3.15.4)
+
+- **Version:** release **3.15.4** recorded in **`pyproject.toml`**, **`filewise/__init__.py`**, and **`recipe/meta.yaml`**. The conda build number is **0**.
+
+---
+
 ## [3.15.3] - 2026-12-12
 
 ### Changed (3.15.3)
