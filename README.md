@@ -422,7 +422,7 @@ NetCDF / xarray helpers (`scan_ncfiles`, `get_latlon_bounds`, etc.) are provided
 
 ## Version Information
 
-Current version: **3.14.1**
+Current version: **3.15.5**
 
 For detailed version history and changelog, see the [changelog](https://github.com/EusDancerDev/filewise/blob/main/filewise/CHANGELOG.md) and [versioning notes](https://github.com/EusDancerDev/filewise/blob/main/filewise/VERSIONING.md) in the repository.
 

@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [3.15.5] - 2026-12-13
+
+### Changed (3.15.5)
+
+#### **Documentation** (changing; 3.15.5)
+
+- **`README.md`:** state release **3.15.5**. The file still showed **3.14.1**.
+
+#### **Release** (changing; 3.15.5)
+
+- **Version:** release **3.15.5** recorded in **`pyproject.toml`**, **`filewise/__init__.py`**, **`recipe/meta.yaml`**, and **`README.md`**. The conda build number is **0**.
+
+---
+
 ## [3.15.4] - 2026-12-13
 
 ### Changed (3.15.4)
